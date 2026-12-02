@@ -10,5 +10,7 @@ def main():
             print("Compte introuvable.")
         else:
             print("Bienvenue ", comptes[string]["titulaire"])
-    operations(comptes[string], comptes=comptes)
-main()
+    operations(comptes[string], comptes=comptes, numero=string)
+
+if __name__ == "__main__":
+    main()

@@ -7,18 +7,19 @@ from stockage import exporter_csv
 from analyse import statistiques
 
 def lire_entier(message, minimum):
-    try:
-        montant = int(input("Montant: "))
+    while True:
+        try:
+            montant = int(input(message))
+        except ValueError:
+            print("Saisie invalide : entrez un nombre entier")
+            continue
         if montant < minimum:
-            print("Refusé : montant minimum")
-            return -1
-    except:
-        print(message)
-        return -1
-    return montant
+            print(f"Refusé : montant minimum {minimum} FCFA")
+            continue
+        return montant
     
 
-def operations(user, comptes):
+def operations(user, comptes, numero):
 
     print("================= PyMoney ==================")
     print("Bienvenue sur votre application Mobile Money")
@@ -31,6 +32,7 @@ def operations(user, comptes):
     print("4. Transfert")
     print("5. Historique ")
     print("6. Exporter toutes les transactions en CSV")
+    print("8. Mes statistiques")
     print("0. Quitter")
     
     while (1):
@@ -39,26 +41,20 @@ def operations(user, comptes):
         if choix == "1":
             print("Votre solde est :", user["solde"])
         elif choix == "2":
-            montant = lire_entier("Montant invalide", 100)
-            if montant == -1:
-                continue
-            depot(user=user, montant=montant)
+            montant = lire_entier("Montant: ", 100)
+            depot(user=user, montant=montant, numero=numero)
         elif choix == "3":
-            montant = lire_entier("Montant invalide", 100)
-            if montant == -1:
-                continue
-            retrait(user=user, montant=montant)
+            montant = lire_entier("Montant: ", 100)
+            retrait(user=user, montant=montant, numero=numero)
         elif choix == "4":
-            montant = lire_entier("Montant invalide", 100)
-            if montant == -1:
-                continue
-            transfert(user=user, comptes=comptes, montant=montant)
+            montant = lire_entier("Montant: ", 100)
+            transfert(user=user, comptes=comptes, montant=montant, numero=numero)
         elif choix == "5":
             historique(user=user)
         elif choix == "6":
             exporter_csv(comptes, "comptes.csv")
         elif choix == "8":
-            statistiques(comptes, user)
+            statistiques(comptes, numero)
         elif choix == "0":
             print("Fin du programme")
             break

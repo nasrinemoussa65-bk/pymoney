@@ -1,6 +1,6 @@
 from datetime import datetime
 
-def depot(user, montant):
+def depot(user, montant, numero):
     MONTANT_MIN = 100
     SOLDE_MAX = 2000000
 
@@ -15,4 +15,4 @@ def depot(user, montant):
         print(f"Frais     : 0 FCFA")
         print(f"Solde     : {user["solde"]:,} FCFA".replace(",", " "))
         transaction_date = str(datetime.now().isoformat())
-        user["historique"].append({"type": "depot", "montant": montant, "frais": 0, "date": transaction_date, "contrepartie": "", "numero": str(user), "titulaire": user["titulaire"]})
+        user["historique"].append({"type": "depot", "montant": montant, "frais": 0, "date": transaction_date, "contrepartie": "", "numero": numero, "titulaire": user["titulaire"]})

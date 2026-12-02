@@ -9,7 +9,6 @@ wheels/
 # Virtual environments
 .venv
 
-# Données PyMoney
 comptes.json
 comptes.json.bak
 demo_export.csv

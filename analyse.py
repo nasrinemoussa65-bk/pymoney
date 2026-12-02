@@ -70,7 +70,7 @@ def statistiques_compte(df, numero):
 
 def afficher_statistiques(stats):
     for cle, valeur in stats.items():
-        print(f"{cle:<22}: {valeur}")
+        print(f"{cle} : {valeur}")
 
 
 def graphiques(df, dossier="graphiques"):
@@ -85,7 +85,7 @@ def graphiques(df, dossier="graphiques"):
         xlabel="",
         ylabel="Millions de FCFA",
     )
-    chemin = os.path.join(dossier, "montant_par_jour.png")
+    chemin = dossier + "/montant_par_jour.png"
     graphique1.get_figure().savefig(chemin, dpi=150, bbox_inches="tight")
     plt.close(graphique1.get_figure())
     fichiers.append(chemin)
@@ -97,7 +97,7 @@ def graphiques(df, dossier="graphiques"):
         title="Frais perçus par type d'opération",
         xlabel="FCFA",
     )
-    chemin = os.path.join(dossier, "frais_par_type.png")
+    chemin = dossier + "/frais_par_type.png"
     graphique2.get_figure().savefig(chemin, dpi=150, bbox_inches="tight")
     plt.close(graphique2.get_figure())
     fichiers.append(chemin)
@@ -109,7 +109,7 @@ def graphiques(df, dossier="graphiques"):
         title="Distribution des montants",
         xlabel="Montant (FCFA)",
     )
-    chemin = os.path.join(dossier, "montant.png")
+    chemin = dossier + "/montant.png"
     graphique3.get_figure().savefig(chemin, dpi=150, bbox_inches="tight")
     plt.close(graphique3.get_figure())
     fichiers.append(chemin)
@@ -123,7 +123,7 @@ def statistiques(comptes, user):
     try:
         informations = statistiques_compte(df, user)
     except ValueError as e:
-        print(f" {e}")
+        print(e)
         return
     print("=== Mes statistiques ===")
     afficher_statistiques(informations)
@@ -136,7 +136,6 @@ if __name__ == "__main__":
     afficher_statistiques(statistiques_globales(df))
 
     fichiers = graphiques(df)
-    print()
-    print(f"{len(fichiers)} graphiques enregistrés :")
+    print("Graphiques enregistrés :")
     for fichier in fichiers:
-        print(f"   {fichier}")
+        print(fichier)

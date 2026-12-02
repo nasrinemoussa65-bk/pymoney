@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Données PyMoney
+comptes.json
+comptes.json.bak
+comptes.csv
+graphiques/
+rapport/

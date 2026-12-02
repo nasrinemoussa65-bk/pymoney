@@ -12,6 +12,6 @@ wheels/
 # Données PyMoney
 comptes.json
 comptes.json.bak
-comptes.csv
+demo_export.csv
 graphiques/
 rapport/

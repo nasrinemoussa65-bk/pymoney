@@ -10,7 +10,7 @@ GRILLE_BORNES = [0, 5000, 20000, 100000, float("inf")]
 GRILLE_FRAIS = [50, 150, 400, 1000]
 
 CHEMIN_CSV = "transactions.csv"
-CHEMIN_EXPORT = "comptes.csv"
+CHEMIN_EXPORT = "demo_export.csv"
 
 
 def charger_transactions(chemin):

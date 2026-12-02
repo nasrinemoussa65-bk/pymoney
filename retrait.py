@@ -1,30 +1,27 @@
 from sorties_du_jour import sorties_du_jour
 from datetime import datetime
+from config import GRILLE_RETRAIT, PLAFOND_JOUR
+
+def calculer_frais_retrait(montant):
+    for plafond, frais in GRILLE_RETRAIT:
+        if montant <= plafond:
+            return frais
+    return None
 
 def retrait(user, montant, numero):
-    if sorties_du_jour(user=user) >= 1000000:
-        print("Vous avez atteint le plafond pour la journée.")
-        return
-    
-    elif montant <= 5000:
-        frais = 50
-    elif montant <= 20000:
-        frais = 150
-    elif montant <= 100000:
-        frais = 400
-    elif montant <= 500000:
-        frais = 1000
-    else:
-        print("Refusé : un retrait ne peut pas dépasser 500 000 FCFA")
-        return
-    if user["solde"] < montant + frais or sorties_du_jour(user=user) + montant > 1000000:
-        print("Refusé : solde insuffisant ou montant trop élevé")
-    else:
-        user["solde"] -= (montant + frais)
-        print("REÇU")
-        print("Opération : Retrait")
-        print(f"Montant   : {montant:,} FCFA".replace(",", " "))
-        print(f"Frais     : {frais} FCFA")
-        print(f"Solde     : {user["solde"]:,} FCFA".replace(",", " "))
-        transaction_date = str(datetime.now().isoformat())
-        user["historique"].append({"type": "retrait", "montant": montant, "frais": frais, "date": transaction_date, "contrepartie": "", "numero": numero, "titulaire": user["titulaire"]})
+    frais = calculer_frais_retrait(montant)
+    if frais is None:
+        raise ValueError("montant trop élevé pour un retrait")
+    if sorties_du_jour(user=user) + montant > PLAFOND_JOUR:
+        raise ValueError("plafond journalier atteint")
+    if user["solde"] < montant + frais:
+        raise ValueError("solde insuffisant")
+
+    user["solde"] -= (montant + frais)
+    print("REÇU")
+    print("Opération : Retrait")
+    print(f"Montant   : {montant:,} FCFA".replace(",", " "))
+    print(f"Frais     : {frais} FCFA")
+    print(f"Solde     : {user["solde"]:,} FCFA".replace(",", " "))
+    transaction_date = str(datetime.now().isoformat())
+    user["historique"].append({"type": "retrait", "montant": montant, "frais": frais, "date": transaction_date, "contrepartie": "", "numero": numero, "titulaire": user["titulaire"]})

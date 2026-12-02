@@ -1,24 +1,27 @@
 from sorties_du_jour import sorties_du_jour
 from datetime import datetime
+from config import PLAFOND_JOUR, SOLDE_MAX, TAUX_TRANSFERT
+
+def calculer_frais_transfert(montant):
+    return montant * TAUX_TRANSFERT // 100
 
 def transfert(user, comptes, montant, numero):
-    if sorties_du_jour(user=user) >= 1000000:
-        print("Vous avez atteint le plafond pour la journée.")
-        return
     dest = input("Numéro du destinataire: ")
     if dest not in comptes:
-        print("Numéro invalide")
-        return
+        raise ValueError("destinataire introuvable")
     if dest == numero:
-        print("Vous ne pouvez pas vous envoyez de l'argent à vous-même.")
-        return
-    frais = int(montant / 100)
+        raise ValueError("impossible d'envoyer de l'argent à soi-même")
 
-    if comptes[dest]["solde"] + montant > 2000000 or user["solde"] < montant + frais or sorties_du_jour(user=user) + montant > 1000000:
-        print("Refusé : solde insuffisant ou montant trop élevé")
-    else:
-        user["solde"] -= (montant + frais)
-        comptes[dest]["solde"] += montant
-        print(f"Transfert de {montant} FCFA vers {comptes[dest]["titulaire"]} (frais : {frais} FCFA)")
-        transaction_date = str(datetime.now().isoformat())
-        user["historique"].append({"type": "transfert", "montant": montant, "frais": frais, "date": transaction_date, "contrepartie": dest, "numero": numero, "titulaire": user["titulaire"]})
+    frais = calculer_frais_transfert(montant)
+    if sorties_du_jour(user=user) + montant > PLAFOND_JOUR:
+        raise ValueError("plafond journalier atteint")
+    if user["solde"] < montant + frais:
+        raise ValueError("solde insuffisant")
+    if comptes[dest]["solde"] + montant > SOLDE_MAX:
+        raise ValueError("le solde du destinataire dépasserait le maximum autorisé")
+
+    user["solde"] -= (montant + frais)
+    comptes[dest]["solde"] += montant
+    print(f"Transfert de {montant} FCFA vers {comptes[dest]["titulaire"]} (frais : {frais} FCFA)")
+    transaction_date = str(datetime.now().isoformat())
+    user["historique"].append({"type": "transfert", "montant": montant, "frais": frais, "date": transaction_date, "contrepartie": dest, "numero": numero, "titulaire": user["titulaire"]})

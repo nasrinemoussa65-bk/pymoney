@@ -14,6 +14,7 @@ CHEMIN_EXPORT = "comptes.csv"
 
 
 def charger_transactions(chemin):
+    """Charge et nettoie un export CSV de PyMoney."""
     df = pd.read_csv(chemin, dtype={"numero": str, "contrepartie": str})
 
     df = df.drop_duplicates()
@@ -57,6 +58,7 @@ def statistiques_globales(df):
 
 
 def statistiques_compte(df, numero):
+    """Indicateurs clés d'un compte. Lève une ValueError si le compte n'a aucune transaction."""
     df_user = df[df["numero"] == numero]
     if len(df_user) == 0:
         raise ValueError(f"Le compte {numero} n'a aucune transaction")
@@ -67,13 +69,12 @@ def statistiques_compte(df, numero):
 
 
 def afficher_statistiques(stats):
-   
     for cle, valeur in stats.items():
         print(f"{cle:<22}: {valeur}")
 
 
 def graphiques(df, dossier="graphiques"):
-   
+    """Enregistre les graphiques d'analyse en PNG. Renvoie la liste des chemins."""
     os.makedirs(dossier, exist_ok=True)
     fichiers = []
 
@@ -117,7 +118,6 @@ def graphiques(df, dossier="graphiques"):
 
 
 def statistiques(comptes, user):
-    """Menu 8 : exporte le CSV, puis affiche les statistiques du compte connecté."""
     exporter_csv(comptes, CHEMIN_EXPORT)
     df = charger_transactions(CHEMIN_EXPORT)
     try:
@@ -140,6 +140,3 @@ if __name__ == "__main__":
     print(f"{len(fichiers)} graphiques enregistrés :")
     for fichier in fichiers:
         print(f"   {fichier}")
-    
-    
-    
